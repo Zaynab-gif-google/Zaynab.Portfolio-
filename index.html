@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaynab M. El-Rumaihi | Portfolio — Translation, Academic Editing & Executive Design</title>
+  <meta name="description" content="Official portfolio of Zaynab M. El-Rumaihi — Bilingual Translation, CAT Tools Localization, Academic Editing & Proofreading, Document & Thesis Formatting (EndNote), Executive Presentations, Excel Dashboards, and Brand Design." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <style>
+    :root {
+      --dark: #211827;
+      --royal: #8054A5;
+      --royal-deep: #683F8B;
+      --lavender: #D8BDEB;
+      --lavender-soft: #EFE5F7;
+      --bg: #FAF7FC;
+      --surface: #FFFFFF;
+      --silver: #C9C2D1;
+      --silver-light: #EAE4F0;
+      --muted: #655970;
+      --shadow-sm: 0 4px 16px rgba(33, 24, 39, 0.05);
+      --shadow-md: 0 12px 32px rgba(128, 84, 165, 0.12);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    html[lang="en"] body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; }
+    .serif-en { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Decorative subtle top ambient gradient */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(600px circle at 12% 8%, rgba(216, 189, 235, 0.35), transparent 60%),
+        radial-gradient(500px circle at 88% 18%, rgba(128, 84, 165, 0.10), transparent 60%),
+        radial-gradient(700px circle at 50% 85%, rgba(216, 189, 235, 0.22), transparent 65%);
+    }
+
+    .container { width: min(1200px, 92%); margin: 0 auto; }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(250, 247, 252, 0.86);
+      border-bottom: 1px solid rgba(201, 194, 209, 0.45);
+    }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--dark);
+    }
+    .brand-monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--dark), var(--royal));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 16px rgba(128, 84, 165, 0.25);
+    }
+    .brand-name { font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); display: block; font-weight: 500; }
+
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color var(--transition);
+      position: relative;
+    }
+    nav a:hover { color: var(--royal); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn, .admin-link {
+      border: 1px solid var(--silver);
+      background: var(--surface);
+      color: var(--dark);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lang-btn:hover, .admin-link:hover {
+      border-color: var(--royal);
+      color: var(--royal);
+      background: var(--lavender-soft);
+    }
+    .mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--dark); cursor: pointer; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--royal), var(--royal-deep));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(128, 84, 165, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(128, 84, 165, 0.36); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--dark);
+      border: 1.5px solid var(--silver);
+    }
+    .btn-outline:hover { border-color: var(--royal); color: var(--royal); transform: translateY(-2px); }
+    .btn-sm { padding: 8px 16px; font-size: 0.83rem; }
+
+    /* Hero Section */
+    .hero {
+      padding: 74px 0 64px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      color: var(--royal-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      border: 1px solid rgba(128, 84, 165, 0.18);
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      line-height: 1.22;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+    .hero h1 span.accent { color: var(--royal); }
+    .hero p.lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-tag {
+      background: var(--surface);
+      border: 1px solid var(--silver-light);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, #211827 0%, #372348 58%, #5D3C7A 100%);
+      color: #fff;
+      padding: 36px 30px;
+      border-radius: 26px;
+      box-shadow: 0 22px 48px rgba(33, 24, 39, 0.22);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(216, 189, 235, 0.25);
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216, 189, 235, 0.28), transparent 70%);
+      top: -60px;
+      inset-inline-end: -60px;
+    }
+    .hero-card-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(216, 189, 235, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--lavender);
+      margin-bottom: 18px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .stat-num { font-size: 1.45rem; font-weight: 800; color: var(--lavender); line-height: 1.2; }
+    .stat-lbl { font-size: 0.78rem; color: rgba(255, 255, 255, 0.82); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
+    .section-kicker {
+      color: var(--royal);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 8px;
+    }
+    .section-title { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 800; margin-bottom: 12px; }
+    .section-desc { color: var(--muted); font-size: 0.98rem; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--silver-light);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(128, 84, 165, 0.35);
+    }
+    .edu-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--silver-light);
+    }
+    .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .edu-title { font-weight: 700; font-size: 0.98rem; color: var(--dark); }
+    .edu-meta { font-size: 0.85rem; color: var(--royal); font-weight: 600; }
+    .edu-note { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--lavender-soft);
+      color: var(--royal);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(128, 84, 165, 0.16);
+    }
+    .service-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .service-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .skill-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--silver-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .skill-pill strong { color: var(--royal); font-weight: 700; }
+
+    /* Portfolio Filters & Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 34px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--silver-light);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--royal);
+      border-color: var(--royal);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(128, 84, 165, 0.25);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--silver-light);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+    }
+    .work-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(128, 84, 165, 0.38);
+    }
+    .work-preview {
+      height: 190px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      color: #fff;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+    .work-preview::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, rgba(33,24,39,0.22), rgba(33,24,39,0.72));
+      z-index: 0;
+    }
+    .work-preview > * { position: relative; z-index: 1; }
+    .work-cat-badge {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .work-preview-meta {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .work-file-chip {
+      background: var(--lavender);
+      color: var(--dark);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .work-featured-star {
+      background: #fff;
+      color: var(--royal-deep);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .work-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .work-body h3 { font-size: 1.05rem; margin-bottom: 8px; line-height: 1.4; }
+    .work-body p { font-size: 0.87rem; color: var(--muted); flex: 1; margin-bottom: 16px; }
+    .work-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(33, 24, 39, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface);
+      width: min(680px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 24px 60px rgba(33, 24, 39, 0.35);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      inset-inline-end: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--silver-light);
+      background: var(--bg);
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--dark);
+    }
+    .modal-close:hover { background: var(--lavender-soft); color: var(--royal); }
+    .modal-highlights {
+      background: var(--bg);
+      border: 1px solid var(--silver-light);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 18px 0;
+    }
+    .modal-highlights ul { padding-inline-start: 18px; font-size: 0.9rem; color: var(--muted); }
+
+    /* Contact */
+    .contact-wrap {
+      background: linear-gradient(145deg, var(--dark) 0%, #39234B 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 48px 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 22px 48px rgba(33, 24, 39, 0.22);
+    }
+    .contact-wrap p { color: rgba(255, 255, 255, 0.8); margin-top: 10px; }
+    .contact-list { display: flex; flex-direction: column; gap: 12px; }
+    .contact-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(216, 189, 235, 0.22);
+      border-radius: 14px;
+      padding: 14px 18px;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all var(--transition);
+    }
+    .contact-item:hover { background: rgba(216, 189, 235, 0.18); transform: translateX(-3px); }
+    html[dir="ltr"] .contact-item:hover { transform: translateX(3px); }
+    .contact-item span { font-size: 0.82rem; color: var(--lavender); }
+    .contact-item strong { font-size: 0.95rem; direction: ltr; }
+
+    /* Data Source Status Pill */
+    .source-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+
+    footer {
+      padding: 28px 0 38px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--silver-light);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 980px) {
+      .hero, .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .services-grid, .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      nav {
+        position: fixed;
+        top: 68px;
+        inset-inline: 16px;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 18px;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--silver-light);
+        display: none;
+      }
+      nav.open { display: flex; }
+      .mobile-toggle { display: block; }
+      .services-grid, .portfolio-grid { grid-template-columns: 1fr; }
+      .contact-wrap { padding: 32px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <div class="brand-monogram">ZM</div>
+        <div>
+          <span class="brand-name" data-i18n="brandName">Zaynab M. El-Rumaihi</span>
+          <span class="brand-sub" data-i18n="brandSub">الترجمة • التدقيق اللغوي • التنسيق والتصميم</span>
+        </div>
+      </a>
+
+      <nav id="mainNav">
+        <a href="#home" data-i18n="navHome">الرئيسية</a>
+        <a href="#about" data-i18n="navAbout">نبذة عني</a>
+        <a href="#services" data-i18n="navServices">الخدمات</a>
+        <a href="#skills" data-i18n="navSkills">المهارات</a>
+        <a href="#portfolio" data-i18n="navPortfolio">معرض الأعمال</a>
+        <a href="#contact" data-i18n="navContact">تواصل معي</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">English</button>
+        <a href="admin.html" class="admin-link" title="Admin Dashboard">🔒 <span data-i18n="navAdmin">الإدارة</span></a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="container hero">
+      <div>
+        <div class="eyebrow" data-i18n="heroEyebrow">متاحة لمشاريع العمل الحر والتعاون عن بُعد</div>
+        <h1 data-i18n="heroTitle">دقة لغوية، تنسيق تنفيذي، و<span class="accent">إخراج بصري راقٍ</span> لأعمالك</h1>
+        <p class="lead" data-i18n="heroLead">
+          أنا زينب محمد الرميحي — أجمع بين الخلفية العلمية الدقيقة في الصيدلة الإكلينيكية والخبرة العملية في الترجمة الثنائية (العربية ↔ الإنجليزية)، التدقيق اللغوي والأكاديمي، تنسيق المستندات والرسائل عبر EndNote، تصميم العروض التقديمية ولوحات Excel، والهوية البصرية.
+        </p>
+        <div class="hero-ctas">
+          <a href="#portfolio" class="btn btn-primary" data-i18n="ctaExplore">استكشف أعمالي</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="ctaContact">لنعمل معًا</a>
+        </div>
+        <div class="hero-tags">
+          <span class="hero-tag" data-i18n="tag1">Translation & CAT Tools</span>
+          <span class="hero-tag" data-i18n="tag2">Academic Proofreading</span>
+          <span class="hero-tag" data-i18n="tag3">Word & EndNote</span>
+          <span class="hero-tag" data-i18n="tag4">PowerPoint & Excel</span>
+          <span class="hero-tag" data-i18n="tag5">Graphic Design</span>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <span class="hero-card-badge" data-i18n="heroCardBadge">ملخص موثق من السيرة الذاتية</span>
+        <h2 style="font-size:1.4rem; margin-bottom:8px;" class="serif-en">Zaynab M. El-Rumaihi</h2>
+        <p style="font-size:0.9rem; color:rgba(255,255,255,0.82);" data-i18n="heroCardDesc">
+          دقة أكاديمية ومعايير مهنية عالية في كل مستند ومشروع، مع التزام تام بالمواعيد والجودة.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">12</div>
+            <div class="stat-lbl" data-i18n="statWorks">نماذج وسير ذاتية موثقة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">3.98</div>
+            <div class="stat-lbl" data-i18n="statGpa">معدل بكالوريوس الصيدلة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">AR/EN</div>
+            <div class="stat-lbl" data-i18n="statLang">إجادة ثنائية (وفرنسية أساسية)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">CAT</div>
+            <div class="stat-lbl" data-i18n="statCat">سير عمل ذاكرة الترجمة وQA</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="aboutKicker">ABOUT ME</div>
+        <h2 class="section-title" data-i18n="aboutTitle">خلفية علمية دقيقة تخدم مشاريعك اللغوية والتنفيذية</h2>
+        <p class="section-desc" data-i18n="aboutDesc">معلومات مستخرجة مباشرة من السير الذاتية والدورات التدريبية المرفقة دون أي مبالغة أو ادعاءات غير موثقة.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card">
+          <h3 style="margin-bottom:12px;" data-i18n="aboutBioHeading">النبذة المهنية</h3>
+          <p style="color:var(--muted); margin-bottom:14px;" data-i18n="aboutBioP1">
+            صيدلانية إكلينيكية ومديرة فترة سابقة ذات تنظيم عالٍ واهتمام دقيق بالتفاصيل. تخرّجت من كلية الصيدلة بجامعة حورس بتقدير ممتاز مع مرتبة الشرف (GPA: 3.98/4.0)، وحصلت على دبلوم مصغر في إدارة المستشفيات (Mini Master of Hospital Management) في ديسمبر 2025.
+          </p>
+          <p style="color:var(--muted);" data-i18n="aboutBioP2">
+            إلى جانب مساري الطبي والإداري، طوّرت مهاراتي عبر برامج متخصصة في أكاديمية ابن سينا للترجمة الطبية المدعومة بالذكاء الاصطناعي (27 أسبوعًا)، والتدقيق والتحرير اللغوي، والتدوين، إضافةً إلى تنفيذ نماذج عملية متكاملة في أدوات CAT، وتنسيق المستندات والرسائل باستخدام EndNote، وتصميم العروض التقديمية، ولوحات Excel التحليلية، وتصميم الجرافيك.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:8px;" data-i18n="aboutEduHeading">المؤهلات والدورات البارزة</h3>
+          <div class="edu-item">
+            <div class="edu-title" data-i18n="edu1Title">دبلوم مصغر في إدارة المستشفيات (Mini Master)</div>
+            <div class="edu-meta">American Board / Egyptian Science House • 12/2025</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-title" data-i18n="edu2Title">برنامج الترجمة الطبية بالذكاء الاصطناعي (AIMT)</div>
+            <div class="edu-meta" data-i18n="edu2Meta">أكاديمية ابن سينا • 27 أسبوعًا (05/2024)</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-title" data-i18n="edu3Title">دورة التدقيق والتحرير اللغوي بالذكاء الاصطناعي</div>
+            <div class="edu-meta" data-i18n="edu3Meta">أكاديمية ابن سينا • 18 ساعة (09/2023)</div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-title" data-i18n="edu4Title">بكالوريوس الصيدلة (B.Pharm)</div>
+            <div class="edu-meta" data-i18n="edu4Meta">جامعة حورس • 2016–2021 (ممتاز مع مرتبة الشرف 3.98/4.0)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="servicesKicker">SERVICES</div>
+        <h2 class="section-title" data-i18n="servicesTitle">الخدمات التي أقدمها</h2>
+        <p class="section-desc" data-i18n="servicesDesc">حلول لغوية وأكاديمية وتنفيذية مصممة بعناية لتمنح محتواك وضوحًا واحترافية وجاهزية للنشر.</p>
+      </div>
+      <div class="services-grid">
+        <article class="card service-card">
+          <div class="service-icon">🌐</div>
+          <h3 data-i18n="srv1Title">الترجمة والتوطين الثنائي</h3>
+          <p data-i18n="srv1Desc">ترجمة قانونية وتجارية وطبية وأكاديمية دقيقة بين العربية والإنجليزية، مع توحيد المصطلحات ومراعاة السياق والأسلوب المعتمد.</p>
+        </article>
+        <article class="card service-card">
+          <div class="service-icon">⚙️</div>
+          <h3 data-i18n="srv2Title">سير عمل أدوات CAT وضمان الجودة</h3>
+          <p data-i18n="srv2Desc">تحليل ذواكر الترجمة (TM)، إدارة مسارد المصطلحات (TB)، الحفاظ على الوسوم البرمجية (XML/HTML)، وإجراء فحوصات LQA.</p>
+        </article>
+        <article class="card service-card">
+          <div class="service-icon">✍️</div>
+          <h3 data-i18n="srv3Title">التدقيق اللغوي والتحرير الأكاديمي</h3>
+          <p data-i18n="srv3Desc">مراجعة شاملة للنحو والإملاء والأسلوب بالعربية والإنجليزية، مع سجل تعديلات واضح وتوافق مع معايير النشر مثل APA 7th.</p>
+        </article>
+        <article class="card service-card">
+          <div class="service-icon">📄</div>
+          <h3 data-i18n="srv4Title">تنسيق المستندات والرسائل وEndNote</h3>
+          <p data-i18n="srv4Desc">هندسة تقارير Word التنفيذية، وتنسيق البحوث والرسائل العلمية مع إدارة المراجع الآلية والتحويل بين أنماط APA 7th وIEEE.</p>
+        </article>
+        <article class="card service-card">
+          <div class="service-icon">📊</div>
+          <h3 data-i18n="srv5Title">العروض التقديمية ولوحات Excel</h3>
+          <p data-i18n="srv5Desc">تصميم عروض PowerPoint تنفيذية منظمة، وبناء لوحات بيانات Excel بصيغ ديناميكية (SUMIFS, AVERAGE) لمتابعة الأداء.</p>
+        </article>
+        <article class="card service-card">
+          <div class="service-icon">🎨</div>
+          <h3 data-i18n="srv6Title">تصميم الجرافيك والهوية البصرية</h3>
+          <p data-i18n="srv6Desc">تصاميم سوشيال ميديا، هويات بصرية، شعارات، وبانرات ترويجية أنيقة مع توفر الملفات المصدرية القابلة للتعديل عند الطلب.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS & TOOLS -->
+    <section id="skills" class="container">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="skillsKicker">SKILLS & TOOLS</div>
+        <h2 class="section-title" data-i18n="skillsTitle">المهارات والبرامج والأدوات</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="card">
+          <h3 data-i18n="sk1Title">برامج المستندات والبحث والتحليل</h3>
+          <div class="pill-group">
+            <span class="skill-pill">Microsoft Word</span>
+            <span class="skill-pill">Microsoft PowerPoint</span>
+            <span class="skill-pill">Microsoft Excel</span>
+            <span class="skill-pill">EndNote</span>
+            <span class="skill-pill">Microsoft Publisher</span>
+            <span class="skill-pill">Office 365 (Teams, Outlook, Sway)</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="sk2Title">أدوات الترجمة والتصميم</h3>
+          <div class="pill-group">
+            <span class="skill-pill">CAT Tools (Trados / MemoQ / Phrase workflows)</span>
+            <span class="skill-pill">Adobe Photoshop (PSD)</span>
+            <span class="skill-pill">Adobe Illustrator (AI)</span>
+            <span class="skill-pill">Adobe InDesign (INDD)</span>
+            <span class="skill-pill">Canva Pro</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="sk3Title">اللغات</h3>
+          <div class="pill-group">
+            <span class="skill-pill" data-i18n="langAr">العربية — <strong>لغة أم (100%)</strong></span>
+            <span class="skill-pill" data-i18n="langEn">الإنجليزية — <strong>جيد جدًا (80%)</strong></span>
+            <span class="skill-pill" data-i18n="langFr">الفرنسية — <strong>أساسي (40%)</strong></span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="sk4Title">الكفاءات المهنية والقيادية</h3>
+          <div class="pill-group">
+            <span class="skill-pill" data-i18n="soft1">الدقة والاهتمام بالتفاصيل</span>
+            <span class="skill-pill" data-i18n="soft2">إدارة الوقت والأولويات</span>
+            <span class="skill-pill" data-i18n="soft3">التواصل الفعّال وخدمة العملاء</span>
+            <span class="skill-pill" data-i18n="soft4">حل المشكلات والعمل تحت الضغط</span>
+            <span class="skill-pill" data-i18n="soft5">القيادة والعمل الجماعي</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="container">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="portKicker">PORTFOLIO</div>
+        <h2 class="section-title" data-i18n="portTitle">معرض الأعمال والنماذج الموثقة</h2>
+        <p class="section-desc" data-i18n="portDesc">تصفّح جميع الأعمال الأصلية حسب التخصص، واطلع على تفاصيل كل مشروع أو حمّل الملف الأصلي مباشرة.</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+      <div class="source-note" id="dataSourceNote"></div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container">
+      <div class="contact-wrap">
+        <div>
+          <div class="section-kicker" style="color:var(--lavender);" data-i18n="contactKicker">LET'S WORK TOGETHER</div>
+          <h2 style="font-size:clamp(1.7rem,3vw,2.3rem); font-weight:800;" data-i18n="contactTitle">هل لديك مشروع ترجمة، تحرير، تنسيق أو تصميم؟</h2>
+          <p data-i18n="contactDesc">يسعدني التواصل معك لمناقشة تفاصيل مشروعك وتقديم عينة أو خطة عمل واضحة تناسب جدولك الزمني.</p>
+        </div>
+        <div class="contact-list" id="contactList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span data-i18n="footerText">© 2026 Zaynab M. El-Rumaihi — جميع الحقوق محفوظة.</span>
+    </div>
+  </footer>
+
+  <!-- Details Modal -->
+  <div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      ar: {
+        brandName: "زينب محمد الرميحي",
+        brandSub: "الترجمة • التدقيق اللغوي • التنسيق والتصميم",
+        navHome: "الرئيسية",
+        navAbout: "نبذة عني",
+        navServices: "الخدمات",
+        navSkills: "المهارات",
+        navPortfolio: "معرض الأعمال",
+        navContact: "تواصل معي",
+        navAdmin: "الإدارة",
+        heroEyebrow: "متاحة لمشاريع العمل الحر والتعاون عن بُعد",
+        heroTitle: 'دقة لغوية، تنسيق تنفيذي، و<span class="accent">إخراج بصري راقٍ</span> لأعمالك',
+        heroLead: "أنا زينب محمد الرميحي — أجمع بين الخلفية العلمية الدقيقة في الصيدلة الإكلينيكية والخبرة العملية في الترجمة الثنائية (العربية ↔ الإنجليزية)، التدقيق اللغوي والأكاديمي، تنسيق المستندات والرسائل عبر EndNote، تصميم العروض التقديمية ولوحات Excel، والهوية البصرية.",
+        ctaExplore: "استكشف أعمالي",
+        ctaContact: "لنعمل معًا",
+        heroCardBadge: "ملخص موثق من السيرة الذاتية",
+        heroCardDesc: "دقة أكاديمية ومعايير مهنية عالية في كل مستند ومشروع، مع التزام تام بالمواعيد والجودة.",
+        statWorks: "نماذج وسير ذاتية موثقة",
+        statGpa: "معدل بكالوريوس الصيدلة",
+        statLang: "إجادة ثنائية (وفرنسية أساسية)",
+        statCat: "سير عمل ذاكرة الترجمة وQA",
+        aboutKicker: "ABOUT ME",
+        aboutTitle: "خلفية علمية دقيقة تخدم مشاريعك اللغوية والتنفيذية",
+        aboutDesc: "معلومات مستخرجة مباشرة من السير الذاتية والدورات التدريبية المرفقة دون أي مبالغة أو ادعاءات غير موثقة.",
+        aboutBioHeading: "النبذة المهنية",
+        aboutBioP1: "صيدلانية إكلينيكية ومديرة فترة سابقة ذات تنظيم عالٍ واهتمام دقيق بالتفاصيل. تخرّجت من كلية الصيدلة بجامعة حورس بتقدير ممتاز مع مرتبة الشرف (GPA: 3.98/4.0)، وحصلت على دبلوم مصغر في إدارة المستشفيات (Mini Master of Hospital Management) في ديسمبر 2025.",
+        aboutBioP2: "إلى جانب مساري الطبي والإداري، طوّرت مهاراتي عبر برامج متخصصة في أكاديمية ابن سينا للترجمة الطبية المدعومة بالذكاء الاصطناعي (27 أسبوعًا)، والتدقيق والتحرير اللغوي، والتدوين، إضافةً إلى تنفيذ نماذج عملية متكاملة في أدوات CAT، وتنسيق المستندات والرسائل باستخدام EndNote، وتصميم العروض التقديمية، ولوحات Excel التحليلية، وتصميم الجرافيك.",
+        aboutEduHeading: "المؤهلات والدورات البارزة",
+        edu1Title: "دبلوم مصغر في إدارة المستشفيات (Mini Master)",
+        edu2Title: "برنامج الترجمة الطبية بالذكاء الاصطناعي (AIMT)",
+        edu2Meta: "أكاديمية ابن سينا • 27 أسبوعًا (05/2024)",
+        edu3Title: "دورة التدقيق والتحرير اللغوي بالذكاء الاصطناعي",
+        edu3Meta: "أكاديمية ابن سينا • 18 ساعة (09/2023)",
+        edu4Title: "بكالوريوس الصيدلة (B.Pharm)",
+        edu4Meta: "جامعة حورس • 2016–2021 (ممتاز مع مرتبة الشرف 3.98/4.0)",
+        servicesKicker: "SERVICES",
+        servicesTitle: "الخدمات التي أقدمها",
+        servicesDesc: "حلول لغوية وأكاديمية وتنفيذية مصممة بعناية لتمنح محتواك وضوحًا واحترافية وجاهزية للنشر.",
+        srv1Title: "الترجمة والتوطين الثنائي",
+        srv1Desc: "ترجمة قانونية وتجارية وطبية وأكاديمية دقيقة بين العربية والإنجليزية، مع توحيد المصطلحات ومراعاة السياق والأسلوب المعتمد.",
+        srv2Title: "سير عمل أدوات CAT وضمان الجودة",
+        srv2Desc: "تحليل ذواكر الترجمة (TM)، إدارة مسارد المصطلحات (TB)، الحفاظ على الوسوم البرمجية (XML/HTML)، وإجراء فحوصات LQA.",
+        srv3Title: "التدقيق اللغوي والتحرير الأكاديمي",
+        srv3Desc: "مراجعة شاملة للنحو والإملاء والأسلوب بالعربية والإنجليزية، مع سجل تعديلات واضح وتوافق مع معايير النشر مثل APA 7th.",
+        srv4Title: "تنسيق المستندات والرسائل وEndNote",
+        srv4Desc: "هندسة تقارير Word التنفيذية، وتنسيق البحوث والرسائل العلمية مع إدارة المراجع الآلية والتحويل بين أنماط APA 7th وIEEE.",
+        srv5Title: "العروض التقديمية ولوحات Excel",
+        srv5Desc: "تصميم عروض PowerPoint تنفيذية منظمة، وبناء لوحات بيانات Excel بصيغ ديناميكية (SUMIFS, AVERAGE) لمتابعة الأداء.",
+        srv6Title: "تصميم الجرافيك والهوية البصرية",
+        srv6Desc: "تصاميم سوشيال ميديا، هويات بصرية، شعارات، وبانرات ترويجية أنيقة مع توفر الملفات المصدرية القابلة للتعديل عند الطلب.",
+        skillsKicker: "SKILLS & TOOLS",
+        skillsTitle: "المهارات والبرامج والأدوات",
+        sk1Title: "برامج المستندات والبحث والتحليل",
+        sk2Title: "أدوات الترجمة والتصميم",
+        sk3Title: "اللغات",
+        langAr: "العربية — <strong>لغة أم (100%)</strong>",
+        langEn: "الإنجليزية — <strong>جيد جدًا (80%)</strong>",
+        langFr: "الفرنسية — <strong>أساسي (40%)</strong>",
+        sk4Title: "الكفاءات المهنية والقيادية",
+        soft1: "الدقة والاهتمام بالتفاصيل",
+        soft2: "إدارة الوقت والأولويات",
+        soft3: "التواصل الفعّال وخدمة العملاء",
+        soft4: "حل المشكلات والعمل تحت الضغط",
+        soft5: "القيادة والعمل الجماعي",
+        portKicker: "PORTFOLIO",
+        portTitle: "معرض الأعمال والنماذج الموثقة",
+        portDesc: "تصفّح جميع الأعمال الأصلية حسب التخصص، واطلع على تفاصيل كل مشروع أو حمّل الملف الأصلي مباشرة.",
+        contactKicker: "LET'S WORK TOGETHER",
+        contactTitle: "هل لديك مشروع ترجمة، تحرير، تنسيق أو تصميم؟",
+        contactDesc: "يسعدني التواصل معك لمناقشة تفاصيل مشروعك وتقديم عينة أو خطة عمل واضحة تناسب جدولك الزمني.",
+        footerText: "© 2026 Zaynab M. El-Rumaihi — جميع الحقوق محفوظة.",
+        viewBtn: "عرض التفاصيل",
+        downloadBtn: "تحميل الملف",
+        featured: "مميز",
+        extBtn: "فتح الرابط",
+        modalHighlights: "أبرز ما يعكسه هذا النموذج",
+        supabaseLive: "متصل بقاعدة بيانات Supabase الحية — أي عمل يُضاف من لوحة الإدارة يظهر تلقائيًا.",
+        localFallback: "وضع العرض المباشر (12 ملفًا أصليًا مدمجًا). لربط لوحة الإدارة السحابية، أضف بيانات Supabase في config.js."
+      },
+      en: {
+        brandName: "Zaynab M. El-Rumaihi",
+        brandSub: "Translation • Proofreading • Formatting & Design",
+        navHome: "Home",
+        navAbout: "About Me",
+        navServices: "Services",
+        navSkills: "Skills",
+        navPortfolio: "Portfolio",
+        navContact: "Contact",
+        navAdmin: "Admin",
+        heroEyebrow: "Available for Freelance & Remote Collaborations",
+        heroTitle: 'Linguistic Precision, Executive Formatting & <span class="accent">Refined Design</span>',
+        heroLead: "I am Zaynab M. El-Rumaihi — combining a rigorous clinical pharmacy background with practical expertise in Arabic ↔ English translation, CAT tools workflows, academic proofreading, Word & EndNote thesis formatting, PowerPoint decks, Excel dashboards, and brand design.",
+        ctaExplore: "Explore My Work",
+        ctaContact: "Let's Work Together",
+        heroCardBadge: "Verified CV Highlights",
+        heroCardDesc: "Academic precision and executive polish in every deliverable, with strict adherence to deadlines and quality.",
+        statWorks: "Verified Samples & CVs",
+        statGpa: "B.Pharm GPA (Honors)",
+        statLang: "Bilingual (Basic French)",
+        statCat: "TM Leverage & LQA Workflows",
+        aboutKicker: "ABOUT ME",
+        aboutTitle: "Scientific Precision Serving Your Linguistic & Executive Projects",
+        aboutDesc: "Details extracted directly from the attached CVs and training records with zero fabricated claims.",
+        aboutBioHeading: "Professional Profile",
+        aboutBioP1: "A dedicated, detail-oriented Clinical Pharmacist and former Shift Manager. Graduated from the Faculty of Pharmacy, Horus University with honors (GPA: 3.98/4.0), and earned a Mini Master of Hospital Management diploma in December 2025.",
+        aboutBioP2: "Alongside my healthcare and operations background, I completed specialized training at Ibn Sina Academy in AI-powered Medical Translation (27 weeks), Proofreading with AI, and Blogging—complemented by hands-on portfolio deliverables across CAT tools, EndNote thesis formatting, executive presentations, Excel analytics, and graphic design.",
+        aboutEduHeading: "Education & Key Certifications",
+        edu1Title: "Mini Master of Hospital Management Diploma",
+        edu2Title: "AI-Powered Medical Translation Program (AIMT)",
+        edu2Meta: "Ibn Sina Academy • 27 Weeks (05/2024)",
+        edu3Title: "Proofreading Course with AI",
+        edu3Meta: "Ibn Sina Academy • 18 Hours (09/2023)",
+        edu4Title: "Bachelor of Pharmacy (B.Pharm)",
+        edu4Meta: "Horus University • 2016–2021 (Excellent with Honors, 3.98/4.0)",
+        servicesKicker: "SERVICES",
+        servicesTitle: "Services I Offer",
+        servicesDesc: "Thoughtfully crafted linguistic, academic, and executive solutions built for clarity and publication readiness.",
+        srv1Title: "Bilingual Translation & Localization",
+        srv1Desc: "Accurate legal, corporate, medical, and academic translation between Arabic and English with consistent terminology.",
+        srv2Title: "CAT Tools & Localization QA",
+        srv2Desc: "Translation Memory (TM) leverage analysis, Termbase (TB) enforcement, XML/HTML tag preservation, and LQA audits.",
+        srv3Title: "Proofreading & Academic Editing",
+        srv3Desc: "Comprehensive grammar, style, and cohesion editing in Arabic and English with detailed change logs and APA 7th compliance.",
+        srv4Title: "Document & Thesis Formatting (EndNote)",
+        srv4Desc: "Executive Word report engineering and graduate thesis formatting with automated APA 7th and IEEE citations.",
+        srv5Title: "Presentations & Excel Dashboards",
+        srv5Desc: "Boardroom-ready PowerPoint decks and dynamic Excel dashboards powered by SUMIFS, AVERAGE, and KPI tracking.",
+        srv6Title: "Graphic Design & Brand Identity",
+        srv6Desc: "Social media campaigns, visual identities, logos, and promotional banners with editable source files on request.",
+        skillsKicker: "SKILLS & TOOLS",
+        skillsTitle: "Skills, Software & Tools",
+        sk1Title: "Documents, Research & Analytics",
+        sk2Title: "Translation & Design Software",
+        sk3Title: "Languages",
+        langAr: "Arabic — <strong>Native (100%)</strong>",
+        langEn: "English — <strong>Very Good (80%)</strong>",
+        langFr: "French — <strong>Basic (40%)</strong>",
+        sk4Title: "Core Professional Competencies",
+        soft1: "Detail Orientation & Accuracy",
+        soft2: "Time Management & Prioritization",
+        soft3: "Communication & Customer Service",
+        soft4: "Problem Solving Under Pressure",
+        soft5: "Leadership & Teamwork",
+        portKicker: "PORTFOLIO",
+        portTitle: "Portfolio & Verified Work Samples",
+        portDesc: "Filter all original deliverables by specialty, view detailed highlights, or download the original files directly.",
+        contactKicker: "LET'S WORK TOGETHER",
+        contactTitle: "Have a Translation, Editing, Formatting or Design Project?",
+        contactDesc: "Reach out to discuss your project scope, timeline, and a tailored plan to bring your content to executive quality.",
+        footerText: "© 2026 Zaynab M. El-Rumaihi — All rights reserved.",
+        viewBtn: "View Project",
+        downloadBtn: "Download",
+        featured: "Featured",
+        extBtn: "Open Link",
+        modalHighlights: "Key Deliverable Highlights",
+        supabaseLive: "Connected to live Supabase database — new items added via Admin Dashboard appear automatically.",
+        localFallback: "Live built-in mode (12 verified original files). Add your Supabase keys in config.js to enable cloud updates."
+      }
+    };
+
+    const CATEGORIES = [
+      { id: "all", ar: "الكل", en: "All" },
+      { id: "translation", ar: "الترجمة", en: "Translation" },
+      { id: "cat-tools", ar: "أدوات CAT", en: "CAT Tools" },
+      { id: "proofreading", ar: "التدقيق اللغوي", en: "Proofreading" },
+      { id: "document-formatting", ar: "تنسيق المستندات", en: "Document Formatting" },
+      { id: "academic-research", ar: "البحوث وEndNote", en: "Academic Research" },
+      { id: "presentations", ar: "العروض التقديمية", en: "PowerPoint" },
+      { id: "excel", ar: "مشاريع Excel", en: "Excel Projects" },
+      { id: "graphic-design", ar: "التصميم الجرافيكي", en: "Graphic Design" },
+      { id: "cv", ar: "السير الذاتية", en: "CVs / Resumes" }
+    ];
+
+    const BUILTIN_ITEMS = [
+      {
+        id: "01",
+        category: "translation",
+        file_type: "DOCX",
+        file_url: "files/01_Bilingual_Translation_Portfolio_Zaynab_El_Rumaihi.docx",
+        is_featured: true,
+        is_visible: true,
+        sort_order: 1,
+        gradient: "linear-gradient(135deg, #211827, #8054A5)",
+        title_ar: "ملف نماذج الترجمة الثنائية (قانونية وطبية-أكاديمية)",
+        title_en: "Cross-Domain Bilingual Translation Showcase (AR ↔ EN)",
+        description_ar: "عينات ترجمة أصلية بين الإنجليزية والعربية تشمل بنود الترخيص والملكية الفكرية (EN→AR) وسياسات التحول الصحي الرقمي (AR→EN) مع ملاحظات ضبط المصطلحات.",
+        description_en: "Original bilingual translation samples covering IP licensing & corporate legal clauses (EN→AR) and public health policy (AR→EN) with terminology governance notes.",
+        highlights_ar: ["ترجمة قانونية رسمية متوافقة مع صياغة عقود DIFC", "ترجمة أكاديمية وسياسات صحية بأسلوب WHO/OECD", "توحيد الأرقام والمصطلحات بين اللغتين"],
+        highlights_en: ["Formal legal Arabic aligned with DIFC drafting style", "Executive & academic English aligned with WHO/OECD tone", "Consistent numeral and terminology governance"]
+      },
+      {
+        id: "07",
+        category: "cat-tools",
+        file_type: "DOCX",
+        file_url: "files/07_CAT_Tools_Localization_QA_Zaynab_El_Rumaihi.docx",
+        is_featured: true,
+        is_visible: true,
+        sort_order: 2,
+        gradient: "linear-gradient(135deg, #3A2252, #9A72BD)",
+        title_ar: "سير عمل أدوات CAT وذاكرة الترجمة وضمان الجودة (LQA)",
+        title_en: "CAT-Assisted Localization Workflow, TM Leverage & LQA Audit",
+        description_ar: "محاكاة متكاملة لحزمة توطين بأدوات CAT (Trados / MemoQ / Phrase): تحليل 144 مقطعًا و2,500 كلمة، الحفاظ على الوسوم البرمجية، ومسرد مصطلحات وفحص QA.",
+        description_en: "Complete CAT localization package simulation featuring TM leverage analysis (144 segments, 2,500 words, 37.8% savings), inline tag preservation, termbase enforcement, and LQA checks.",
+        highlights_ar: ["تقرير نسب التطابق (101%, 100%, Fuzzy, New) وتوفير 37.8%", "شبكة تحرير ثنائية تحافظ على وسوم XML/HTML", "مسرد مصطلحات معتمد مع حالة PASS (0 Errors)"],
+        highlights_en: ["TM leverage breakdown showing 37.8% client savings", "Bilingual editor grid preserving inline XML/HTML tags", "Enforced client termbase with PASS (0 Errors)"]
+      },
+      {
+        id: "02",
+        category: "proofreading",
+        file_type: "DOCX",
+        file_url: "files/02_Academic_Editing_Proofreading_Zaynab_El_Rumaihi.docx",
+        is_featured: true,
+        is_visible: true,
+        sort_order: 3,
+        gradient: "linear-gradient(135deg, #4B2C66, #8054A5)",
+        title_ar: "التدقيق والتحرير الأكاديمي باللغة الإنجليزية (APA 7th)",
+        title_en: "Substantive English Academic Editing & APA 7th Compliance",
+        description_ar: "مقارنة تطبيقية قبل التحرير وبعده لمخطوطة بحثية، مع سجل تعديلات تفصيلي يشرح التصويب النحوي والأسلوبي وتقليص الحشو وضبط الصياغة العلمية.",
+        description_en: "Before-and-after revision audit of a simulated doctoral manuscript excerpt covering grammar, academic tone, hedging accuracy, conciseness, and APA 7th compliance.",
+        highlights_ar: ["مقارنة جنبًا إلى جنب بين المسودة الأصلية والمحررة", "سجل تعليلات لغوية ومنهجية لكل تعديل", "ضبط الترقيم والإحصاءات (p < .001) وفق APA 7th"],
+        highlights_en: ["Side-by-side draft vs. publication-ready comparison", "Granular editorial change log with rationale", "Mechanical and statistical notation per APA 7th ed."]
+      },
+      {
+        id: "02B",
+        category: "proofreading",
+        file_type: "DOCX",
+        file_url: "files/02B_Arabic_Academic_Editing_Proofreading_Zaynab_El_Rumaihi-v2.docx",
+        is_featured: false,
+        is_visible: true,
+        sort_order: 4,
+        gradient: "linear-gradient(135deg, #2D1E3A, #734B96)",
+        title_ar: "التدقيق اللغوي والتحرير الأكاديمي باللغة العربية",
+        title_en: "Arabic Academic Proofreading & Editorial Audit",
+        description_ar: "تنقيح أكاديمي عربي رصين يشمل تصويب الأخطاء النحوية وهمزات القطع ومعالجة الركاكة والترجمة الحرفية مع جدول مراجعة تفصيلي.",
+        description_en: "Comprehensive Arabic academic copyediting correcting grammar, hamza/spelling, literal translation artifacts, redundancy, and punctuation with a full editorial log.",
+        highlights_ar: ["تصويب الإعراب وهمزات القطع والتاء المربوطة", "استبدال التراكيب المترجمة حرفيًا بعربية فصيحة", "ضبط الفاصلة المنقوطة وتوحيد الأرقام العربية"],
+        highlights_en: ["Grammar, agreement, and hamza orthography corrections", "Refined academic phrasing replacing literal calques", "Standardized Arabic punctuation and numerals"]
+      },
+      {
+        id: "03",
+        category: "document-formatting",
+        file_type: "DOCX",
+        file_url: "files/03_Executive_Word_Formatting_Zaynab_El_Rumaihi.docx",
+        is_featured: false,
+        is_visible: true,
+        sort_order: 5,
+        gradient: "linear-gradient(135deg, #211827, #5E4378)",
+        title_ar: "تنسيق تقرير الاستدامة التنفيذي (Microsoft Word)",
+        title_en: "2026 Executive Sustainability & ESG Report Formatting",
+        description_ar: "نموذج متقدم لتنسيق تقارير Word التنفيذية مع أنماط عناوين هرمية، بطاقات مؤشرات أداء KPI، وجداول مقارنة مصفّفة باحترافية.",
+        description_en: "Advanced Microsoft Word document architecture featuring hierarchical heading styles, KPI callout grids, custom color palette, and aligned performance tables.",
+        highlights_ar: ["بطاقات ملخص KPI (-28.4%، 64.0%، $1.42M، 98.5%)", "تباعد أسطر وفقرات منضبط بدون أسطر فارغة يدوية", "تفعيل Keep with Next لمنع تيتّم العناوين"],
+        highlights_en: ["Executive KPI grid and clean tabular alignment", "Consistent 1.18x line rhythm and paragraph spacing", "Pagination hygiene with Keep with Next headings"]
+      },
+      {
+        id: "04",
+        category: "academic-research",
+        file_type: "DOCX",
+        file_url: "files/04_Thesis_EndNote_Citations_Zaynab_El_Rumaihi.docx",
+        is_featured: false,
+        is_visible: true,
+        sort_order: 6,
+        gradient: "linear-gradient(135deg, #3D2457, #8861AC)",
+        title_ar: "تنسيق الرسائل العلمية وإدارة المراجع عبر EndNote",
+        title_en: "Graduate Thesis Structuring & EndNote Citation Architecture",
+        description_ar: "نموذج فصل مراجعة أدبية منسق مع تحويل آلي ومنظم للمراجع بين نمطي APA 7th وIEEE وقائمة مراجع بمسافة بادئة معلقة.",
+        description_en: "Graduate-level literature review excerpt demonstrating automated EndNote citation formatting and seamless conversion between APA 7th and IEEE styles.",
+        highlights_ar: ["تحويل المراجع بين APA 7th وIEEE في جدول مقارن", "قائمة مراجع متزامنة بصيغة Hanging Indent", "تسميات جداول وتنسيق أكاديمي معتمد"],
+        highlights_en: ["APA 7th vs. IEEE metadata mapping matrix", "Synchronized hanging-indent bibliography", "Formal graduate thesis hierarchy and captions"]
+      },
+      {
+        id: "05",
+        category: "presentations",
+        file_type: "PPTX",
+        file_url: "files/05_Executive_Presentation_Design_Zaynab_El_Rumaihi.pptx",
+        is_featured: true,
+        is_visible: true,
+        sort_order: 7,
+        gradient: "linear-gradient(135deg, #211827, #956CB7)",
+        title_ar: "عرض تقديمي تنفيذي: التحول الرقمي لسلاسل الإمداد",
+        title_en: "Executive Presentation: Supply Chain Digital Transformation",
+        description_ar: "عرض PowerPoint مكون من 5 شرائح يعرض مؤشرات الأداء، خارطة طريق من 3 مراحل (2026–2028)، وجدول مقارنة قبل وبعد التحول.",
+        description_en: "5-slide boardroom briefing deck showcasing operational KPIs, a 3-phase implementation roadmap (2026–2028), and a before-vs-after efficiency benchmark.",
+        highlights_ar: ["مؤشرات أثر واضحة (توفير 4.6M$ وتقليل التأخير 18.5%)", "خارطة طريق منظمة على 3 مراحل زمنية", "تسلسل بصري احترافي مناسب لاجتماعات الإدارة"],
+        highlights_en: ["Quantified impact cards ($4.6M savings, 18.5% delay reduction)", "Structured 3-phase roadmap (2026–2028)", "Boardroom-ready visual hierarchy and pacing"]
+      },
+      {
+        id: "06",
+        category: "excel",
+        file_type: "XLSX",
+        file_url: "files/06_Excel_Data_Analytics_Dashboard_Zaynab_El_Rumaihi.xlsx",
+        is_featured: true,
+        is_visible: true,
+        sort_order: 8,
+        gradient: "linear-gradient(135deg, #2A1F36, #6F4B91)",
+        title_ar: "لوحة تحليلات ومبيعات ديناميكية على Excel",
+        title_en: "Executive Financial & Operations Dashboard (Excel)",
+        description_ar: "ملف Excel من ورقتين يضم لوحة مؤشرات تنفيذية وسجل مبيعات إقليمي لـ 12 طلبًا بصيغ ديناميكية (SUMIFS, AVERAGE) لتحليل الإيرادات والهوامش.",
+        description_en: "Two-sheet Excel workbook featuring an Executive Dashboard and a 12-order Regional Sales & Margin Data ledger powered by dynamic SUMIFS and AVERAGE formulas.",
+        highlights_ar: ["ورقة Executive Dashboard لتجميع الأداء حسب المنطقة والربع", "سجل ORD-1001 إلى ORD-1012 عبر 4 مناطق جغرافية", "جاهز للتحديث التلقائي عند إدخال بيانات جديدة"],
+        highlights_en: ["Cross-sheet aggregation by region and quarter", "12-order ledger spanning 4 global regions", "Dynamic formulas ready for live data updates"]
+      },
+      {
+        id: "gd",
+        category: "graphic-design",
+        file_type: "PDF",
+        file_url: "files/Zaynab Mohammed Hussien Graphic Design Portfolio.pdf",
+        is_featured: true,
+        is_visible: true,
+        sort_order: 9,
+        gradient: "linear-gradient(135deg, #542E73, #B793D4)",
+        title_ar: "بورتفوليو التصميم الجرافيكي والهوية البصرية (8 صفحات)",
+        title_en: "Graphic Design & Visual Identity Portfolio (8 Pages)",
+        description_ar: "مجموعة أعمال تصميم تشمل حملات سوشيال ميديا (LUMINA وVelvet Roast)، هوية بصرية كاملة (AURA STUDIO)، بانرات (NEXUS AI)، وشعارات.",
+        description_en: "8-page graphic design showcase featuring social media campaigns (LUMINA, Velvet Roast), AURA STUDIO brand identity, NEXUS AI banners, and logo systems.",
+        highlights_ar: ["تصميم سوشيال ميديا، هويات بصرية، بانرات، وشعارات", "مهارات Photoshop وIllustrator وInDesign وCanva Pro", "ملفات مصدرية قابلة للتعديل متوفرة عند الطلب"],
+        highlights_en: ["Social media, branding, tech banners & logo marks", "Adobe Photoshop, Illustrator, InDesign & Canva Pro", "Editable master source files available on request"]
+      },
+      {
+        id: "cv1",
+        category: "cv",
+        file_type: "PDF",
+        file_url: "files/Zaynab Mohammed Hussien CV. _20260509_120734_0000.pdf",
+        is_featured: false,
+        is_visible: true,
+        sort_order: 10,
+        gradient: "linear-gradient(135deg, #211827, #4A315E)",
+        title_ar: "السيرة الذاتية — صيدلانية إكلينيكية (English)",
+        title_en: "CV — Clinical Pharmacist & Hospital Management",
+        description_ar: "السيرة الذاتية الشاملة للمسار الصيدلاني والإكلينيكي والمؤهلات العلمية ودورات أكاديمية ابن سينا وإدارة المستشفيات.",
+        description_en: "Comprehensive pharmacy CV detailing clinical experience, Horus University B.Pharm (GPA 3.98), Mini Master diploma, and Ibn Sina certifications.",
+        highlights_ar: ["بكالوريوس الصيدلة (ممتاز مع مرتبة الشرف 3.98)", "خبرة صيدلية إكلينيكية في مستشفى أبو تشت", "دورات الترجمة الطبية والتدقيق والتدوين"],
+        highlights_en: ["B.Pharm with Honors (GPA 3.98/4.0)", "Clinical Pharmacist at Abu Tisht Hospital", "Medical translation & proofreading certifications"]
+      },
+      {
+        id: "cv2",
+        category: "cv",
+        file_type: "PDF",
+        file_url: "files/Zaynab_Mohammed_El_Rumaihi_CV_Sales_Operations_AR.pdf",
+        is_featured: false,
+        is_visible: true,
+        sort_order: 11,
+        gradient: "linear-gradient(135deg, #332044, #6E4A8C)",
+        title_ar: "السيرة الذاتية — المبيعات والعمليات (عربي)",
+        title_en: "CV — Sales & Operations (Arabic)",
+        description_ar: "نسخة عربية موجهة لمجالات المبيعات والعمليات وخدمة العملاء ومتابعة الطلبات مع إبراز الخبرة القيادية كمديرة فترة.",
+        description_en: "Arabic CV tailored for Sales, Operations, Customer Service, and Order Follow-up roles highlighting Shift Manager leadership.",
+        highlights_ar: ["خبرة Shift Manager وإدارة مخزون ومبيعات", "تنظيم فعاليات ومؤتمرات كبرى مع EPSF", "جاهزية للعمل عن بُعد وتحت الضغط"],
+        highlights_en: ["Shift Manager & inventory operations track record", "Major conference & event coordination (EPSF)", "Strong customer handling & multitasking"]
+      },
+      {
+        id: "cv3",
+        category: "cv",
+        file_type: "PDF",
+        file_url: "files/Zaynab_Mohammed_El_Rumaihi_CV_Sales_Operations_EN.pdf",
+        is_featured: false,
+        is_visible: true,
+        sort_order: 12,
+        gradient: "linear-gradient(135deg, #2B1B38, #7A549B)",
+        title_ar: "السيرة الذاتية — المبيعات والعمليات (English)",
+        title_en: "CV — Sales & Operations (English)",
+        description_ar: "النسخة الإنجليزية من السيرة الذاتية المخصصة لوظائف المبيعات والعمليات وخدمة العملاء ومتابعة الطلبات.",
+        description_en: "English CV focused on Sales & Operations, Order Management, Customer Support, and digital office workflows.",
+        highlights_ar: ["صياغة مهنية موجزة وموجهة للعملاء والشركات", "إتقان حزمة Microsoft Office وOffice 365", "تغطي الخبرات الإدارية والقيادية بدقة"],
+        highlights_en: ["Concise, employer-ready English resume", "MS Office & Office 365 proficiency", "Verified leadership & operational milestones"]
+      }
+    ];
+
+    let currentLang = localStorage.getItem("zm_lang") || "ar";
+    let activeFilter = "all";
+    let portfolioItems = [...BUILTIN_ITEMS];
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("zm_lang", lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = lang === "ar" ? "English" : "العربية";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+      renderFilters();
+      renderPortfolio();
+      renderContacts();
+    }
+
+    function catLabel(catId) {
+      const found = CATEGORIES.find(c => c.id === catId);
+      return found ? (currentLang === "ar" ? found.ar : found.en) : catId;
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById("filterBar");
+      bar.innerHTML = CATEGORIES.map(cat => `
+        <button class="filter-btn ${activeFilter === cat.id ? 'active' : ''}" data-cat="${cat.id}" type="button">
+          ${currentLang === "ar" ? cat.ar : cat.en}
+        </button>
+      `).join("");
+      bar.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.dataset.cat;
+          renderFilters();
+          renderPortfolio();
+        });
+      });
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById("portfolioGrid");
+      const list = portfolioItems
+        .filter(item => item.is_visible !== false)
+        .filter(item => activeFilter === "all" || item.category === activeFilter)
+        .sort((a, b) => (a.sort_order ?? 100) - (b.sort_order ?? 100));
+
+      grid.innerHTML = list.map(item => {
+        const title = currentLang === "ar" ? (item.title_ar || item.title_en) : (item.title_en || item.title_ar);
+        const desc = currentLang === "ar" ? (item.description_ar || item.description_en) : (item.description_en || item.description_ar);
+        const bgStyle = item.preview_url
+          ? `background-image:url('${item.preview_url}')`
+          : `background:${item.gradient || 'linear-gradient(135deg,#211827,#8054A5)'}`;
+        const ext = item.file_type || (item.file_url ? item.file_url.split('.').pop().toUpperCase().slice(0,4) : "FILE");
+
+        return `
+          <article class="work-card">
+            <div class="work-preview" style="${bgStyle}">
+              <span class="work-cat-badge">${catLabel(item.category)}</span>
+              <div class="work-preview-meta">
+                <span class="work-file-chip">${ext}</span>
+                ${item.is_featured ? `<span class="work-featured-star">★ ${I18N[currentLang].featured}</span>` : ""}
+              </div>
+            </div>
+            <div class="work-body">
+              <h3>${title}</h3>
+              <p>${desc}</p>
+              <div class="work-actions">
+                <button class="btn btn-primary btn-sm" type="button" onclick="openModal('${item.id}')">${I18N[currentLang].viewBtn}</button>
+                ${item.file_url ? `<a class="btn btn-outline btn-sm" href="${encodeURI(item.file_url)}" download>${I18N[currentLang].downloadBtn}</a>` : ""}
+                ${item.external_url ? `<a class="btn btn-outline btn-sm" href="${item.external_url}" target="_blank" rel="noopener">${I18N[currentLang].extBtn}</a>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      const item = portfolioItems.find(x => String(x.id) === String(id));
+      if (!item) return;
+      const title = currentLang === "ar" ? (item.title_ar || item.title_en) : (item.title_en || item.title_ar);
+      const desc = currentLang === "ar" ? (item.description_ar || item.description_en) : (item.description_en || item.description_ar);
+      const highlights = currentLang === "ar" ? item.highlights_ar : item.highlights_en;
+
+      document.getElementById("modalContent").innerHTML = `
+        <span class="eyebrow" style="margin-bottom:10px;">${catLabel(item.category)}</span>
+        <h2 style="font-size:1.45rem; margin-bottom:10px;">${title}</h2>
+        <p style="color:var(--muted);">${desc}</p>
+        ${item.preview_url ? `<img src="${item.preview_url}" alt="${title}" style="width:100%; border-radius:14px; margin-top:16px; border:1px solid var(--silver-light);" />` : ""}
+        ${highlights && highlights.length ? `
+          <div class="modal-highlights">
+            <strong style="display:block; margin-bottom:6px;">${I18N[currentLang].modalHighlights}</strong>
+            <ul>${highlights.map(h => `<li>${h}</li>`).join("")}</ul>
+          </div>
+        ` : ""}
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+          ${item.file_url ? `<a class="btn btn-primary" href="${encodeURI(item.file_url)}" download>${I18N[currentLang].downloadBtn} (${item.file_type || 'FILE'})</a>` : ""}
+          ${item.external_url ? `<a class="btn btn-outline" href="${item.external_url}" target="_blank" rel="noopener">${I18N[currentLang].extBtn}</a>` : ""}
+        </div>
+      `;
+      document.getElementById("workModal").classList.add("open");
+    }
+
+    function renderContacts() {
+      const c = window.PORTFOLIO_CONFIG?.contact || {};
+      const items = [
+        c.email ? { label: currentLang === "ar" ? "البريد الإلكتروني" : "Email", val: c.email, href: `mailto:${c.email}` } : null,
+        c.whatsappKuwait ? { label: currentLang === "ar" ? "واتساب (الكويت)" : "WhatsApp (Kuwait)", val: c.phoneKuwaitDisplay || `+${c.whatsappKuwait}`, href: `https://wa.me/${c.whatsappKuwait}` } : null,
+        c.whatsappEgypt ? { label: currentLang === "ar" ? "واتساب (مصر)" : "WhatsApp (Egypt)", val: c.phoneEgyptDisplay || `+${c.whatsappEgypt}`, href: `https://wa.me/${c.whatsappEgypt}` } : null,
+        c.locationEn ? { label: currentLang === "ar" ? "الموقع" : "Location", val: currentLang === "ar" ? c.locationAr : c.locationEn, href: "#contact" } : null,
+        c.linkedin ? { label: "LinkedIn", val: "View Profile", href: c.linkedin } : null,
+        c.upwork ? { label: "Freelance Profile", val: "View Profile", href: c.upwork } : null
+      ].filter(Boolean);
+
+      document.getElementById("contactList").innerHTML = items.map(i => `
+        <a class="contact-item" href="${i.href}" ${i.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>
+          <span>${i.label}</span>
+          <strong>${i.val}</strong>
+        </a>
+      `).join("");
+    }
+
+    async function loadPortfolioData() {
+      const cfg = window.PORTFOLIO_CONFIG || {};
+      const note = document.getElementById("dataSourceNote");
+      if (cfg.supabaseUrl && cfg.supabaseAnonKey && window.supabase) {
+        try {
+          const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+          const { data, error } = await sb
+            .from("portfolio_items")
+            .select("*")
+            .eq("is_visible", true)
+            .order("sort_order", { ascending: true });
+          if (!error && data && data.length > 0) {
+            portfolioItems = data;
+            note.textContent = I18N[currentLang].supabaseLive;
+            renderPortfolio();
+            return;
+          }
+        } catch (err) {
+          console.warn("Supabase fetch skipped, using built-in items.", err);
+        }
+      }
+      note.textContent = I18N[currentLang].localFallback;
+      renderPortfolio();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      setLanguage(currentLang === "ar" ? "en" : "ar");
+    });
+    document.getElementById("mobileToggle").addEventListener("click", () => {
+      document.getElementById("mainNav").classList.toggle("open");
+    });
+    document.getElementById("modalClose").addEventListener("click", () => {
+      document.getElementById("workModal").classList.remove("open");
+    });
+    document.getElementById("workModal").addEventListener("click", (e) => {
+      if (e.target.id === "workModal") document.getElementById("workModal").classList.remove("open");
+    });
+
+    setLanguage(currentLang);
+    loadPortfolioData();
+  </script>
+</body>
+</html>
