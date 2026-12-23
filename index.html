@@ -107,7 +107,7 @@
     nav a:hover { color: var(--royal); }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .lang-btn, .admin-link {
+    .lang-btn {
       border: 1px solid var(--silver);
       background: var(--surface);
       color: var(--dark);
@@ -123,7 +123,7 @@
       align-items: center;
       gap: 6px;
     }
-    .lang-btn:hover, .admin-link:hover {
+    .lang-btn:hover {
       border-color: var(--royal);
       color: var(--royal);
       background: var(--lavender-soft);
@@ -582,7 +582,6 @@
 
       <div class="nav-actions">
         <button class="lang-btn" id="langToggle" type="button">English</button>
-        <a href="admin.html" class="admin-link" title="Admin Dashboard">🔒 <span data-i18n="navAdmin">الإدارة</span></a>
         <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Menu">☰</button>
       </div>
     </div>
@@ -819,7 +818,6 @@
         navSkills: "المهارات",
         navPortfolio: "معرض الأعمال",
         navContact: "تواصل معي",
-        navAdmin: "الإدارة",
         heroEyebrow: "متاحة لمشاريع العمل الحر والتعاون عن بُعد",
         heroTitle: 'دقة لغوية، تنسيق تنفيذي، و<span class="accent">إخراج بصري راقٍ</span> لأعمالك',
         heroLead: "أنا زينب محمد الرميحي — أجمع بين الخلفية العلمية الدقيقة في الصيدلة الإكلينيكية والخبرة العملية في الترجمة الثنائية (العربية ↔ الإنجليزية)، التدقيق اللغوي والأكاديمي، تنسيق المستندات والرسائل عبر EndNote، تصميم العروض التقديمية ولوحات Excel، والهوية البصرية.",
@@ -886,8 +884,8 @@
         featured: "مميز",
         extBtn: "فتح الرابط",
         modalHighlights: "أبرز ما يعكسه هذا النموذج",
-        supabaseLive: "متصل بقاعدة بيانات Supabase الحية — أي عمل يُضاف من لوحة الإدارة يظهر تلقائيًا.",
-        localFallback: "وضع العرض المباشر (12 ملفًا أصليًا مدمجًا). لربط لوحة الإدارة السحابية، أضف بيانات Supabase في config.js."
+        supabaseLive: "عرض محدث باستمرار لأحدث نماذج الأعمال والخدمات المهنية.",
+        localFallback: "مجموعة مختارة من 12 ملفًا ونموذج عمل احترافي متاح للمعاينة والتحميل المباشر."
       },
       en: {
         brandName: "Zaynab M. El-Rumaihi",
@@ -898,7 +896,6 @@
         navSkills: "Skills",
         navPortfolio: "Portfolio",
         navContact: "Contact",
-        navAdmin: "Admin",
         heroEyebrow: "Available for Freelance & Remote Collaborations",
         heroTitle: 'Linguistic Precision, Executive Formatting & <span class="accent">Refined Design</span>',
         heroLead: "I am Zaynab M. El-Rumaihi — combining a rigorous clinical pharmacy background with practical expertise in Arabic ↔ English translation, CAT tools workflows, academic proofreading, Word & EndNote thesis formatting, PowerPoint decks, Excel dashboards, and brand design.",
@@ -965,8 +962,8 @@
         featured: "Featured",
         extBtn: "Open Link",
         modalHighlights: "Key Deliverable Highlights",
-        supabaseLive: "Connected to live Supabase database — new items added via Admin Dashboard appear automatically.",
-        localFallback: "Live built-in mode (12 verified original files). Add your Supabase keys in config.js to enable cloud updates."
+        supabaseLive: "Continuously updated showcase of verified portfolio deliverables and services.",
+        localFallback: "A curated collection of 12 verified professional deliverables available for preview and direct download."
       }
     };
 
