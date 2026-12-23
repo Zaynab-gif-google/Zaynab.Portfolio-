@@ -168,6 +168,43 @@
       gap: 44px;
       align-items: center;
     }
+
+    .hero-header-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .hero-avatar-wrap {
+      width: 108px;
+      height: 108px;
+      border-radius: 26px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--royal), var(--lavender));
+      box-shadow: 0 12px 28px rgba(128, 84, 165, 0.24);
+      flex-shrink: 0;
+    }
+    .hero-avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 22px;
+      display: block;
+      background: var(--surface);
+    }
+    @media (max-width: 680px) {
+      .hero-avatar-wrap {
+        width: 92px;
+        height: 92px;
+        border-radius: 22px;
+      }
+      .hero-avatar {
+        border-radius: 18px;
+      }
+    }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -591,7 +628,12 @@
     <!-- HERO -->
     <section id="home" class="container hero">
       <div>
-        <div class="eyebrow" data-i18n="heroEyebrow">متاحة لمشاريع العمل الحر والتعاون عن بُعد</div>
+        <div class="hero-header-row">
+          <div class="hero-avatar-wrap">
+            <img src="assets/profile.jpg" alt="Zaynab M. El-Rumaihi" class="hero-avatar" />
+          </div>
+          <div class="eyebrow" style="margin-bottom:0;" data-i18n="heroEyebrow">متاحة لمشاريع العمل الحر والتعاون عن بُعد</div>
+        </div>
         <h1 data-i18n="heroTitle">دقة لغوية، تنسيق تنفيذي، و<span class="accent">إخراج بصري راقٍ</span> لأعمالك</h1>
         <p class="lead" data-i18n="heroLead">
           أنا زينب محمد الرميحي — أجمع بين الخلفية العلمية الدقيقة في الصيدلة الإكلينيكية والخبرة العملية في الترجمة الثنائية (العربية ↔ الإنجليزية)، التدقيق اللغوي والأكاديمي، تنسيق المستندات والرسائل عبر EndNote، تصميم العروض التقديمية ولوحات Excel، والهوية البصرية.
