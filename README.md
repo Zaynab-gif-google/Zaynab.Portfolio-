@@ -4,7 +4,7 @@
 
 ## محتويات المشروع
 
-- `assets/profile.jpg` — الصورة الشخصية الأصلية المستخرجة من ملف السيرة الذاتية (CV).
+- `assets/` — يضم الصورة الشخصية الأصلية (`profile.jpg`) وأيقونات الموقع (`favicon-32x32.png`, `favicon-64x64.png`, `apple-touch-icon.png`).
 - `index.html` — الصفحة الرئيسية للبورتفوليو والسيرة الذاتية (واجهة احترافية نظيفة للزوار دون أي زر أو إشارة للوحة تحكم إدارية).
 - `config.js` — ملف إعدادات الاتصال بـ Supabase (يُحتفظ به دون تعديل).
 - `admin.html` — صفحة الإدارة الخاصة بالمالكة (مخفية عن الزوار، ويمكن الوصول إليها فقط عبر الرابط المباشر `/admin.html` عند الحاجة).
@@ -28,7 +28,7 @@
 1. افتح المستودع (Repository) الحالي لموقعك على GitHub.
 2. تأكد أنك على فرع `main`.
 3. اضغط **Add file** ← **Upload files**.
-4. ارفع الملفات المحدثة (`index.html` و `README.md`) مع الإبقاء على `admin.html` و `config.js` و `supabase_schema.sql` ومجلد `files/` كما هي.
+4. ارفع كامل الملفات المحدثة (`index.html` و `admin.html` و `README.md` ومجلد `assets/`) مع الإبقاء على `config.js` و `supabase_schema.sql` ومجلد `files/` كما هي.
 5. اختر **Commit directly to the `main` branch** ثم اضغط **Commit changes**.
 6. سيقوم **Vercel** تلقائيًا باكتشاف التحديث وبناء النسخة الجديدة ونشرها خلال ثوانٍ.
 
